@@ -1,0 +1,58 @@
+[project]
+name = "fastapi-boilerplate"
+version = "0.1.0"
+description = "A production-ready FastAPI boilerplate with Tortoise ORM, JWT auth, and role-based access control."
+authors = [{ name = "YourName", email = "you@example.com" }]
+requires-python = ">=3.12"
+dependencies = [
+    # Core framework & server
+    "fastapi (>=0.115.0,<0.136.0)",
+    "uvicorn (>=0.30.0,<0.43.0)",
+
+    # Async ORM + PostgreSQL driver
+    "tortoise-orm[asyncpg] (>=0.21.0,<2.0.0)",
+
+    # Settings from .env file
+    "pydantic-settings (>=2.0.0,<3.0.0)",
+
+    # JWT token encoding/decoding
+    "python-jose[cryptography] (>=3.3.0,<4.0.0)",
+
+    # Password hashing with bcrypt
+    "passlib[bcrypt] (>=1.7.4,<2.0.0)",
+
+    # Load .env files automatically
+    "python-dotenv (>=1.0.0,<2.0.0)",
+
+    # Multipart form data support (for file uploads)
+    "python-multipart (>=0.0.9,<0.1.0)",
+
+    # Admin panel (GUI) powered by fastadmin + tortoise
+    "fastadmin[fastapi,tortoise-orm] (>=0.4.8,<0.5.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+
+[dependency-groups]
+dev = [
+    # HTTP client used in tests to call FastAPI endpoints
+    "httpx (>=0.27.0,<0.29.0)",
+
+    # Async test runner for pytest
+    "pytest-asyncio (>=0.23.0,<2.0.0)",
+
+    # Allows ASGI apps to be started/stopped in tests
+    "asgi-lifespan (>=2.1.0,<3.0.0)",
+
+    # Base testing framework
+    "pytest (>=8.0.0,<10.0.0)",
+]
+
+
+[tool.tortoise]
+# Points the aerich CLI to your ORM configuration dict
+tortoise_orm = "src.database.TORTOISE_ORM"
