@@ -1,0 +1,10 @@
+.venv
+.git
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.pyrefly_cache
+storage/logs/*
+storage/media/*
+tests

@@ -218,4 +218,11 @@ __marimo__/
 .idea/
 .vscode/
 
-media/
+/media/
+# --- Project ---
+storage/logs/*
+storage/media/*
+!storage/**/.gitkeep
+.ruff_cache/
+.pyrefly_cache/
+.import_linter_cache/
